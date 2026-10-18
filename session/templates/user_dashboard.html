@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard User</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            color: #222;
+        }
+        header {
+            background: #126bff;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+        .buku {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #0001;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th { background: #eaf1ff; }
+        button {
+            background: white;
+            color: #126bff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h2>Selamat datang, {{ nama_user }}!</h2>
+            <p>ID User: {{ user_id }}</p>
+        </div>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+    </header>
+
+    <main>
+        <h2>Dashboard User</h2>
+        <p>Berikut daftar buku yang tersedia di perpustakaan.</p>
+        <a href="{{ url_for('peminjaman_user') }}"class="btn">
+            Peminjaman Buku
+        </a>
+        <div class="buku">
+            <h3>Koleksi Buku</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Judul</th>
+                        <th>Penulis</th>
+                        <th>Penerbit</th>
+                        <th>Tahun</th>
+                        <th>Stok</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                    {% for buku in daftar_buku %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ buku.judul }}</td>
+                        <td>{{ buku.penulis }}</td>
+                        <td>{{ buku.penerbit }}</td>
+                        <td>{{ buku.tahun_terbit }}</td>
+                        <td>{{ buku.stok }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">Belum ada buku tersedia.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

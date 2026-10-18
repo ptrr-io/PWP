@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login User</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0001;
+        }
+        h2 { text-align: center; }
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 6px;
+        }
+        input { border: 1px solid #ccc; }
+        button {
+            border: none;
+            background: #126bff;
+            color: white;
+            cursor: pointer;
+        }
+        a { color: #126bff; }
+        .pesan { color: #c62828; }
+        
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            padding: 12px;
+            border: 1px solid #126bff;
+            border-radius: 8px;
+            color: #126bff;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #eaf2ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Perpustakaan</h2>
+        <p style="text-align:center;">Login User</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for kategori, pesan in messages %}
+                <p class="pesan">{{ pesan }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Login</button>
+            <a href="{{ url_for('index') }}" class="back-btn">
+              ← Kembali ke Pilihan Akun
+            </a>
+        </form>
+
+        <p>Belum punya akun?
+            <a href="{{ url_for('register_user') }}">Daftar</a>
+        </p>
+        <p><a href="{{ url_for('login') }}">Login Admin</a></p>
+    </div>
+</body>
+</html>

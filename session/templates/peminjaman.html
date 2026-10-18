@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peminjaman Buku</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #172033;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        h1 {
+            color: #126bff;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000008;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e5eaf3;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf2ff;
+            color: #126bff;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 7px;
+            background: #126bff;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #0054db;
+        }
+
+        .btn-back {
+            background: #64748b;
+        }
+
+        .message {
+            background: #eaf2ff;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 7px;
+        }
+
+        .empty {
+            color: #64748b;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Peminjaman Buku</h1>
+            <p>Halo, {{ nama_user }}! Pilih buku yang ingin kamu pinjam.</p>
+        </div>
+
+        <a href="{{ url_for('dashboard_user') }}"
+           class="btn btn-back">
+            Kembali ke Dashboard
+        </a>
+    </header>
+
+    <!-- Pesan dari Flask -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="card">
+        <h2>Daftar Buku Tersedia</h2>
+
+        {% if daftar_buku %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Judul</th>
+                    <th>Penulis</th>
+                    <th>Penerbit</th>
+                    <th>Stok</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for buku in daftar_buku %}
+                <tr>
+                    <td>{{ buku.judul }}</td>
+                    <td>{{ buku.penulis }}</td>
+                    <td>{{ buku.penerbit }}</td>
+                    <td>{{ buku.stok }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('peminjaman_user') }}"
+                              onsubmit="return confirm('Ajukan peminjaman buku ini?')">
+                            <input type="hidden"
+                                   name="buku_id"
+                                   value="{{ buku.id }}">
+
+                            <button type="submit" class="btn">
+                                Pinjam
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+            <p class="empty">Belum ada buku yang tersedia untuk dipinjam.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Riwayat Peminjaman Saya</h2>
+
+        {% if riwayat %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Judul Buku</th>
+                    <th>Tanggal Pengajuan</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in riwayat %}
+                <tr>
+                    <td>{{ item.judul }}</td>
+                    <td>{{ item.tanggal_pengajuan }}</td>
+                    <td>{{ item.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+            <p class="empty">Kamu belum mengajukan peminjaman buku.</p>
+        {% endif %}
+    </section>
+
+</div>
+</body>
+</html>

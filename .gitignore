@@ -1,8 +1,14 @@
+
+# Virtual environment
 venv/
 .venv/
-session/
-__pycache__/
-*.pyc
+session/venv/
+
+# File rahasia
+session/.env
 .env
 .env.*
-!.env.example
+
+# File sementara Python
+__pycache__/
+*.pyc

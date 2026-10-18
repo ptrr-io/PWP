@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #172033;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 10px #0000000a;
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            background: #126bff;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        header h2 {
+            margin: 0;
+            color: #126bff;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 760px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 50%;
+            text-align: center;
+            border: 1px solid #e5eaf3;
+            box-shadow: 0 8px 25px #14213d0a;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px #126bff18;
+        }
+
+        .icon {
+            width: 70px;
+            height: 70px;
+            background: #eaf2ff;
+            color: #126bff;
+            border-radius: 18px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .card h2 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 50px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #126bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #0054db;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .intro h1 {
+                font-size: 28px;
+            }
+
+            .container {
+                flex-direction: column;
+                max-width: 380px;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">▤</div>
+        <h2>Perpustakaan</h2>
+    </header>
+
+    <main>
+        <div class="intro">
+            <h1>Selamat Datang</h1>
+            <p>
+                Sistem Informasi Perpustakaan Digital<br>
+                Silakan pilih jenis akun untuk melanjutkan.
+            </p>
+        </div>
+
+        <div class="container">
+
+            <!-- Kartu Admin -->
+            <div class="card">
+                <div class="icon">♙</div>
+                <h2>Admin</h2>
+                <p>
+                    Masuk sebagai administrator untuk mengelola
+                    data buku dan informasi perpustakaan.
+                </p>
+
+                <a href="{{ url_for('login') }}" class="btn">
+                    Login Admin
+                </a>
+            </div>
+
+            <!-- Kartu User -->
+            <div class="card">
+                <div class="icon">♧</div>
+                <h2>User</h2>
+                <p>
+                    Masuk sebagai pengguna untuk melihat koleksi
+                    buku yang tersedia di perpustakaan.
+                </p>
+
+                <a href="{{ url_for('login_user') }}" class="btn">
+                    Login User
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Perpustakaan Digital
+    </footer>
+
+</body>
+</html>
